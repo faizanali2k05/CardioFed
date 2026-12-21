@@ -1,0 +1,52 @@
+{
+  "n_clients": 5,
+  "alpha": 0.5,
+  "n_features": 11,
+  "feature_names": [
+    "Age",
+    "RestingBP",
+    "Cholesterol",
+    "MaxHR",
+    "Oldpeak",
+    "Sex",
+    "ChestPainType",
+    "FastingBS",
+    "RestingECG",
+    "ExerciseAngina",
+    "ST_Slope"
+  ],
+  "total_train": 733,
+  "total_test": 184,
+  "partitions": {
+    "client_0": {
+      "total": 133,
+      "positive": 25,
+      "negative": 108,
+      "pos_ratio": 0.188
+    },
+    "client_1": {
+      "total": 104,
+      "positive": 62,
+      "negative": 42,
+      "pos_ratio": 0.596
+    },
+    "client_2": {
+      "total": 257,
+      "positive": 248,
+      "negative": 9,
+      "pos_ratio": 0.965
+    },
+    "client_3": {
+      "total": 133,
+      "positive": 61,
+      "negative": 72,
+      "pos_ratio": 0.459
+    },
+    "client_4": {
+      "total": 106,
+      "positive": 3,
+      "negative": 103,
+      "pos_ratio": 0.028
+    }
+  }
+}

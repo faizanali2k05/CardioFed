@@ -1,0 +1,181 @@
+{
+  "strategy": "fedprox",
+  "config": {
+    "n_rounds": 30,
+    "n_clients": 5,
+    "local_epochs": 3,
+    "lr": 0.001,
+    "mu": 0.01,
+    "batch_size": 32,
+    "weight_decay": 0.0001
+  },
+  "test_metrics": {
+    "accuracy": 0.8587,
+    "precision": 0.819,
+    "recall": 0.95,
+    "f1_score": 0.8796,
+    "roc_auc": 0.9395,
+    "confusion_matrix": [
+      [
+        63,
+        21
+      ],
+      [
+        5,
+        95
+      ]
+    ]
+  },
+  "round_metrics": [
+    {
+      "round": 1,
+      "loss": 0.6027,
+      "avg_accuracy": 0.7063
+    },
+    {
+      "round": 2,
+      "loss": 0.4799,
+      "avg_accuracy": 0.8305
+    },
+    {
+      "round": 3,
+      "loss": 0.3493,
+      "avg_accuracy": 0.9126
+    },
+    {
+      "round": 4,
+      "loss": 0.291,
+      "avg_accuracy": 0.926
+    },
+    {
+      "round": 5,
+      "loss": 0.2767,
+      "avg_accuracy": 0.8916
+    },
+    {
+      "round": 6,
+      "loss": 0.2806,
+      "avg_accuracy": 0.8786
+    },
+    {
+      "round": 7,
+      "loss": 0.2666,
+      "avg_accuracy": 0.8811
+    },
+    {
+      "round": 8,
+      "loss": 0.2534,
+      "avg_accuracy": 0.8996
+    },
+    {
+      "round": 9,
+      "loss": 0.3378,
+      "avg_accuracy": 0.9049
+    },
+    {
+      "round": 10,
+      "loss": 0.2595,
+      "avg_accuracy": 0.873
+    },
+    {
+      "round": 11,
+      "loss": 0.2892,
+      "avg_accuracy": 0.8811
+    },
+    {
+      "round": 12,
+      "loss": 0.327,
+      "avg_accuracy": 0.9021
+    },
+    {
+      "round": 13,
+      "loss": 0.3273,
+      "avg_accuracy": 0.8944
+    },
+    {
+      "round": 14,
+      "loss": 0.3039,
+      "avg_accuracy": 0.873
+    },
+    {
+      "round": 15,
+      "loss": 0.3358,
+      "avg_accuracy": 0.8782
+    },
+    {
+      "round": 16,
+      "loss": 0.31,
+      "avg_accuracy": 0.8835
+    },
+    {
+      "round": 17,
+      "loss": 0.327,
+      "avg_accuracy": 0.8758
+    },
+    {
+      "round": 18,
+      "loss": 0.3011,
+      "avg_accuracy": 0.8811
+    },
+    {
+      "round": 19,
+      "loss": 0.2472,
+      "avg_accuracy": 0.9021
+    },
+    {
+      "round": 20,
+      "loss": 0.3518,
+      "avg_accuracy": 0.8702
+    },
+    {
+      "round": 21,
+      "loss": 0.327,
+      "avg_accuracy": 0.8863
+    },
+    {
+      "round": 22,
+      "loss": 0.2923,
+      "avg_accuracy": 0.8891
+    },
+    {
+      "round": 23,
+      "loss": 0.287,
+      "avg_accuracy": 0.8754
+    },
+    {
+      "round": 24,
+      "loss": 0.2821,
+      "avg_accuracy": 0.8649
+    },
+    {
+      "round": 25,
+      "loss": 0.3588,
+      "avg_accuracy": 0.8916
+    },
+    {
+      "round": 26,
+      "loss": 0.2638,
+      "avg_accuracy": 0.9154
+    },
+    {
+      "round": 27,
+      "loss": 0.3612,
+      "avg_accuracy": 0.8916
+    },
+    {
+      "round": 28,
+      "loss": 0.3405,
+      "avg_accuracy": 0.8516
+    },
+    {
+      "round": 29,
+      "loss": 0.2494,
+      "avg_accuracy": 0.9126
+    },
+    {
+      "round": 30,
+      "loss": 0.2725,
+      "avg_accuracy": 0.9102
+    }
+  ]
+}
