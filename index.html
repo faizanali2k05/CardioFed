@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#101827">
+<title>CardioFed | Heart Risk Assessment</title>
+<style>
+:root{color-scheme:dark;--bg:#0b1220;--panel:#121d30;--line:#26364d;--muted:#9aabc1;--text:#edf4ff;--accent:#58c4a5;--orange:#f5a65b}
+*{box-sizing:border-box}body{margin:0;background:radial-gradient(circle at 80% 0,#1b3550 0,transparent 34%),var(--bg);color:var(--text);font:16px/1.55 Inter,ui-sans-serif,system-ui,sans-serif}
+main{max-width:1050px;margin:auto;padding:38px 20px 70px}.top{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-bottom:28px}
+.brand{display:flex;gap:13px;align-items:center}.logo{width:48px;height:48px;border-radius:15px;background:#173d45;display:grid;place-items:center;font-size:25px}.eyebrow{color:var(--accent);font-size:12px;font-weight:800;letter-spacing:.14em;text-transform:uppercase}
+h1{font-size:clamp(30px,5vw,46px);line-height:1.08;margin:5px 0 8px;letter-spacing:-.04em}.sub{color:var(--muted);max-width:680px;margin:0}
+.status{border:1px solid var(--line);border-radius:99px;padding:8px 13px;color:var(--muted);font-size:13px}.status b{color:var(--accent)}
+.panel{background:linear-gradient(145deg,rgba(23,39,60,.96),rgba(16,27,44,.96));border:1px solid var(--line);border-radius:20px;padding:24px;margin-top:22px;box-shadow:0 18px 55px #0003}
+.panel h2{margin:0 0 5px;font-size:20px}.hint{margin:0 0 20px;color:var(--muted);font-size:14px}
+.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+label{display:block;font-size:13px;color:#c6d4e6;margin-bottom:6px}
+input,select{width:100%;border:1px solid #344761;border-radius:10px;background:#0d1829;color:var(--text);padding:12px;font:inherit;outline:none}
+input:focus,select:focus{border-color:var(--accent);box-shadow:0 0 0 3px #58c4a522}
+.actions{display:flex;align-items:center;gap:15px;margin-top:22px;flex-wrap:wrap}
+button{border:0;border-radius:11px;padding:13px 20px;background:var(--accent);color:#06251e;font-weight:800;font-size:15px;cursor:pointer}
+button:disabled{opacity:.55;cursor:wait}.small{color:var(--muted);font-size:12px}
+.result{display:none}.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin:18px 0}
+.metric{background:#0d1829;border:1px solid var(--line);border-radius:14px;padding:16px}.metric span{display:block;color:var(--muted);font-size:12px}.metric strong{display:block;font-size:24px;margin-top:4px}
+.risk{color:var(--orange)}.bars{display:grid;gap:10px;margin-top:14px}.barrow{display:grid;grid-template-columns:150px 1fr 54px;gap:10px;align-items:center;font-size:13px}.track{height:9px;background:#26364d;border-radius:9px;overflow:hidden}.fill{height:100%;background:linear-gradient(90deg,#58c4a5,#f5a65b);border-radius:9px}
+ul{padding-left:20px;color:#d8e4f2}li{margin:7px 0}.disclaimer{border-left:3px solid var(--orange);padding:10px 14px;background:#f5a65b12;color:#d9c8b5;border-radius:0 10px 10px 0;font-size:13px;margin-top:20px}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,1fr)}.metrics{grid-template-columns:1fr}.barrow{grid-template-columns:110px 1fr 44px}}@media(max-width:480px){.grid{grid-template-columns:1fr}.panel{padding:18px}main{padding:25px 14px 50px}}
+</style>
+</head>
+<body><main>
+<header class="top"><div class="brand"><div class="logo">♥</div><div><div class="eyebrow">Federated learning · Explainable AI</div><h1>CardioFed</h1><p class="sub">Cardiovascular risk assessment powered by a federated Tabular Attention-ResNet model.</p></div></div><div class="status" id="apiStatus">API: <b>checking…</b></div></header>
+<section class="panel"><h2>Patient information</h2><p class="hint">Enter the clinical indicators below, then run an assessment.</p>
+<form id="form"><div class="grid">
+<div><label for="Age">Age (years)</label><input id="Age" type="number" min="1" max="120" value="55" required></div>
+<div><label for="Sex">Sex</label><select id="Sex"><option>M</option><option>F</option></select></div>
+<div><label for="ChestPainType">Chest pain type</label><select id="ChestPainType"><option>ASY</option><option>ATA</option><option>NAP</option><option>TA</option></select></div>
+<div><label for="RestingBP">Resting blood pressure (mm Hg)</label><input id="RestingBP" type="number" min="50" max="250" value="130" required></div>
+<div><label for="Cholesterol">Cholesterol (mg/dl)</label><input id="Cholesterol" type="number" min="50" max="600" value="220" required></div>
+<div><label for="FastingBS">Fasting blood sugar &gt; 120 mg/dl</label><select id="FastingBS"><option value="0">No</option><option value="1">Yes</option></select></div>
+<div><label for="RestingECG">Resting ECG</label><select id="RestingECG"><option>Normal</option><option>ST</option><option>LVH</option></select></div>
+<div><label for="MaxHR">Maximum heart rate (bpm)</label><input id="MaxHR" type="number" min="50" max="220" value="150" required></div>
+<div><label for="ExerciseAngina">Exercise-induced angina</label><select id="ExerciseAngina"><option>N</option><option>Y</option></select></div>
+<div><label for="Oldpeak">ST depression (Oldpeak)</label><input id="Oldpeak" type="number" min="-3" max="7" step="0.1" value="1.0" required></div>
+<div><label for="ST_Slope">ST slope</label><select id="ST_Slope"><option>Up</option><option>Flat</option><option>Down</option></select></div>
+</div><div class="actions"><button id="submit" type="submit">Assess cardiovascular risk</button><span class="small" id="message">Your data is sent to the inference API for prediction.</span></div></form>
+</section>
+<section class="panel result" id="result" aria-live="polite"><h2>Assessment result</h2><div class="metrics"><div class="metric"><span>Model risk score</span><strong id="score">—</strong></div><div class="metric"><span>Risk category</span><strong class="risk" id="level">—</strong></div><div class="metric"><span>Model classification</span><strong id="prediction">—</strong></div></div><h3>Feature contribution analysis</h3><p class="hint">Relative gradient-based feature attribution returned by the model; not a causal explanation.</p><div id="bars" class="bars"></div><h3 style="margin-top:25px">Health guidance</h3><ul id="recommendations"></ul></section>
+<div class="disclaimer">Research and educational use only. This model is not a medical device and does not provide a diagnosis. Predictions may be inaccurate; consult a qualified healthcare professional for medical decisions or urgent symptoms.</div>
+</main>
+<script>
+const API_BASE="https://cardiofed-inference-api.onrender.com";
+const statusEl=document.getElementById("apiStatus");
+async function checkHealth(){try{const r=await fetch(API_BASE+"/health");const j=await r.json();statusEl.innerHTML="API: <b>"+(j.model_loaded?"online · model loaded":"online · model loading")+"</b>"}catch(e){statusEl.innerHTML='API: <b style="color:#f5a65b">starting or unavailable</b>'}}
+checkHealth();
+document.getElementById("form").addEventListener("submit",async e=>{
+ e.preventDefault();const btn=document.getElementById("submit"),msg=document.getElementById("message");
+ const ids=["Age","Sex","ChestPainType","RestingBP","Cholesterol","FastingBS","RestingECG","MaxHR","ExerciseAngina","Oldpeak","ST_Slope"];
+ const data={};ids.forEach(id=>{const el=document.getElementById(id);data[id]=el.type==="number"?(id==="Oldpeak"?Number(el.value):parseInt(el.value,10)):el.value});
+ btn.disabled=true;btn.textContent="Assessing…";msg.textContent="The free backend may need a moment to wake up.";
+ try{const r=await fetch(API_BASE+"/predict",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify(data)});const j=await r.json();if(!r.ok)throw new Error(j.detail||"Prediction request failed");
+ document.getElementById("score").textContent=(j.risk_score*100).toFixed(1)+"%";
+ document.getElementById("level").textContent=j.risk_level;
+ document.getElementById("prediction").textContent=j.prediction===1?"Positive":"Negative";
+ const bars=document.getElementById("bars");bars.innerHTML="";
+ Object.entries(j.feature_contributions||{}).sort((a,b)=>b[1]-a[1]).forEach(([name,val])=>{const row=document.createElement("div");row.className="barrow";row.innerHTML='<span></span><div class="track"><div class="fill"></div></div><b></b>';row.children[0].textContent=name;row.children[1].firstElementChild.style.width=Math.max(0,Math.min(100,val))+"%";row.children[2].textContent=val.toFixed(1)+"%";bars.appendChild(row)});
+ const list=document.getElementById("recommendations");list.innerHTML="";(j.health_recommendations||[]).forEach(item=>{const li=document.createElement("li");li.textContent=item;list.appendChild(li)});
+ document.getElementById("result").style.display="block";msg.textContent="Assessment completed. Review the limitations below.";document.getElementById("result").scrollIntoView({behavior:"smooth",block:"start"});
+ }catch(err){msg.textContent="Error: "+err.message;statusEl.innerHTML='API: <b style="color:#f5a65b">request failed</b>'}
+ finally{btn.disabled=false;btn.textContent="Assess cardiovascular risk"}
+});
+</script></body></html>
