@@ -148,7 +148,8 @@ async def predict(patient: PatientInput):
             risk_level = "LOW"
 
         # Simple gradient-based feature attribution
-        x_attr = torch.tensor(features, requires_grad=True).unsqueeze(0).to(device)
+        x_attr = torch.tensor(features, dtype=torch.float32).unsqueeze(0).to(device)
+        x_attr.requires_grad_(True)
         logits = model(x_attr).squeeze()
         logits.backward()
         grads = x_attr.grad.squeeze().cpu().numpy()
